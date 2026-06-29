@@ -88,6 +88,24 @@ def get_activities():
     return activities
 
 
+# Simple country -> cities mapping (in-memory)
+country_cities = {
+    "Spain": ["Seville"],
+}
+
+
+@app.get("/countries/{country}/cities")
+def get_cities_for_country(country: str):
+    """Return a list of cities for a given country/region."""
+    # Normalize country key (allow case-insensitive lookup)
+    for key in country_cities:
+        if key.lower() == country.lower():
+            return {"country": key, "cities": country_cities[key]}
+
+    # If country is not in our small dataset, return an empty list
+    return {"country": country, "cities": []}
+
+
 @app.post("/activities/{activity_name}/signup")
 def signup_for_activity(activity_name: str, email: str):
     """Sign up a student for an activity"""
